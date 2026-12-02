@@ -66,6 +66,11 @@ logs/             — custom logs (vtf_log()), gitignored
   `[vtf_topics name "A" "B"…]`, `[vtf_consent* agree]` (privacy page link), `[vtf_submit "Label"]`.
 - Bottles: the SVG placeholder (`#bottle` / `#can` / `#glass` in the flavour colours) until a packshot
   is uploaded (product or flavour «Packshot») → `<img>` in the same `.bottle` box (`.bottle--img`).
+- Product gallery: a pack with a 3D model (`VTF_PACKS[…]['model']`: PET bottle, 0.33 l can) opens with
+  a WebGL bottle you can turn every way (`js/app-bottle3d.js`, three.js as ES modules via WP Script
+  Modules + dynamic import, `js/vendors/three/` by `gulp updateThree`; colours / label from the flavour,
+  label drawn on a canvas). Models: Blender files + build/export scripts in the markup project's `3d/`
+  → `img/3d/*.glb`. The 2D bottle stays inside as the fallback / zoom image.
 - Hero slides are bottle slides as in the markup (no background video option yet — not styled in the
   markup).
 - Titles: `*word*` in a title field = the colour marker `<span class="mark fl--{title_mark}">`

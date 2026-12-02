@@ -9,7 +9,9 @@
  *   gulp            — styles + img, BrowserSync proxy to the local WP site, watch
  *   gulp styles     — scss/ → css/
  *   gulp img        — images/ → img/ (webp siblings + optimized originals)
- *   gulp updateJS   — refresh js/vendors/ from node_modules
+ *   gulp updateJS   — refresh js/vendors/ from node_modules (incl. updateThree)
+ *   gulp updateThree — three.js ES modules → js/vendors/three/ (same relative paths,
+ *                     the addons import each other by them; js/app-bottle3d.js)
  *   gulp updateCSS  — refresh css/vendors/ (Swiper)
  *
  * Fancybox (js/vendors/fancybox.umd.js, css/vendors/fancybox.css) came with
@@ -108,7 +110,23 @@ export const img = () => {
 
 export const cleanImg = () => deleteAsync("images/**/*", { force: true });
 
-export const updateJS = () => {
+export const updateThree = () => {
+  return gulp
+    .src(
+      [
+        "node_modules/three/build/three.module.min.js",
+        "node_modules/three/build/three.core.min.js",
+        "node_modules/three/examples/jsm/loaders/GLTFLoader.js",
+        "node_modules/three/examples/jsm/utils/BufferGeometryUtils.js",
+        "node_modules/three/examples/jsm/utils/SkeletonUtils.js",
+        "node_modules/three/examples/jsm/environments/RoomEnvironment.js",
+      ],
+      { base: "node_modules/three" }
+    )
+    .pipe(gulp.dest("js/vendors/three/"));
+};
+
+const vendorsJS = () => {
   return gulp
     .src([
       "node_modules/jquery/dist/jquery.min.js",
@@ -121,6 +139,8 @@ export const updateJS = () => {
     ])
     .pipe(gulp.dest("js/vendors/"));
 };
+
+export const updateJS = gulp.parallel(vendorsJS, updateThree);
 
 export const updateCSS = () => {
   return gulp

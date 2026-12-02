@@ -191,6 +191,7 @@ class VTF_Theme {
 			'parallax'  => $has( [ 'about', 'b2b' ] ),
 			'catalog'   => $category,
 			'pdp'       => $product,
+			'bottle3d'  => $product && '' !== vtf_pack_model( (string) get_field( 'pack', get_queried_object_id() ) ),
 		];
 	}
 
@@ -240,6 +241,25 @@ class VTF_Theme {
 			if ( 'all' === $script[1] || ! empty( $need[ $script[1] ] ) ) {
 				wp_enqueue_script( $handle, vtf_asset( $script[0] ), $deps, vtf_asset_ver( $script[0] ), $args );
 			}
+		}
+
+		// --- 3D bottle: an ES module. three.js is only in the import map — the
+		// module imports it when a bottle nears the screen (no preload).
+		if ( $need['bottle3d'] ) {
+			$three = [
+				'three'                                       => 'build/three.module.min.js',
+				'three/addons/loaders/GLTFLoader.js'          => 'examples/jsm/loaders/GLTFLoader.js',
+				'three/addons/environments/RoomEnvironment.js' => 'examples/jsm/environments/RoomEnvironment.js',
+			];
+			$three_deps = [];
+			foreach ( $three as $id => $file ) {
+				wp_register_script_module( $id, vtf_asset( 'js/vendors/three/' . $file ), [], null );
+				$three_deps[] = [
+					'id'     => $id,
+					'import' => 'dynamic',
+				];
+			}
+			wp_enqueue_script_module( 'vtf-bottle3d', vtf_asset( 'js/app-bottle3d.js' ), $three_deps, vtf_asset_ver( 'js/app-bottle3d.js' ) );
 		}
 
 		wp_localize_script(

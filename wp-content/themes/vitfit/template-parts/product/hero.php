@@ -7,7 +7,9 @@
  * product» accordion, actions. Empty groups are left out.
  *
  * Without photos / packshots the gallery shows the drawn bottle three times
- * (front / turned / label), as in the markup.
+ * (front / turned / label), as in the markup. A pack with a 3D model (PET)
+ * opens the gallery with the 3D bottle instead (js/app-bottle3d.js; the
+ * packshot / drawn bottle inside is its fallback and the zoom image).
  *
  * @package vitfit
  *
@@ -40,6 +42,11 @@ $vtf_name    = $vtf_product['name'];
 
 // Slides: [ type, image ID / bottle modifier, zoom URL ].
 $vtf_slides = [];
+$vtf_3d     = '' !== vtf_pack_model( $vtf_product['pack'] );
+
+if ( $vtf_3d ) {
+	$vtf_slides[] = [ '3d', $vtf_product['packshot'], $vtf_product['packshot'] ? vtf_image_url( $vtf_product['packshot'] ) : '' ];
+}
 
 foreach ( array_filter( $vtf_photos ) as $vtf_image ) {
 	$vtf_slides[] = [ 'photo', vtf_image_id( $vtf_image ), vtf_image_url( $vtf_image ) ];
@@ -49,9 +56,9 @@ if ( ! empty( array_filter( $vtf_packs ) ) ) {
 	foreach ( array_filter( $vtf_packs ) as $vtf_image ) {
 		$vtf_slides[] = [ 'pack', vtf_image_id( $vtf_image ), vtf_image_url( $vtf_image ) ];
 	}
-} elseif ( $vtf_product['packshot'] ) {
+} elseif ( ! $vtf_3d && $vtf_product['packshot'] ) {
 	$vtf_slides[] = [ 'pack', $vtf_product['packshot'], vtf_image_url( $vtf_product['packshot'] ) ];
-} else {
+} elseif ( ! $vtf_3d ) {
 	foreach ( [ '', 'pdp__bottle--turn', 'pdp__bottle--label' ] as $vtf_modifier ) {
 		$vtf_slides[] = [ 'svg', $vtf_modifier, '' ];
 	}
@@ -80,7 +87,23 @@ $vtf_bottle = static function ( string $class, int $image = 0, bool $name = true
 				<div class="swiper pdp__main js-pdp-main">
 					<div class="swiper-wrapper">
 						<?php foreach ( $vtf_slides as $vtf_n => [ $vtf_type, $vtf_item, $vtf_zoom ] ) { ?>
-							<?php if ( 'photo' === $vtf_type ) { ?>
+							<?php if ( '3d' === $vtf_type ) { ?>
+								<div class="swiper-slide pdp__slide pdp__slide--3d"<?php echo '' !== $vtf_zoom ? ' data-zoom="' . esc_url( $vtf_zoom ) . '"' : ''; ?>>
+									<?php
+									vtf_bottle3d(
+										[
+											'flavor' => $vtf_flavor,
+											'pack'   => $vtf_product['pack'],
+											'name'   => $vtf_name,
+											'image'  => (int) $vtf_item,
+											'class'  => 'pdp__3d',
+											'size'   => 'large',
+											'eager'  => true,
+										]
+									);
+									?>
+								</div>
+							<?php } elseif ( 'photo' === $vtf_type ) { ?>
 								<div class="swiper-slide pdp__slide pdp__slide--photo" data-zoom="<?php echo esc_url( $vtf_zoom ); ?>">
 									<?php vtf_image( $vtf_item, [ 'loading' => 0 === $vtf_n ? 'eager' : 'lazy' ], 'large' ); ?>
 								</div>
@@ -111,7 +134,9 @@ $vtf_bottle = static function ( string $class, int $image = 0, bool $name = true
 				<div class="swiper pdp__thumbs js-pdp-thumbs">
 					<div class="swiper-wrapper">
 						<?php foreach ( $vtf_slides as [ $vtf_type, $vtf_item ] ) { ?>
-							<?php if ( 'photo' === $vtf_type ) { ?>
+							<?php if ( '3d' === $vtf_type ) { ?>
+								<div class="swiper-slide pdp__thumb pdp__thumb--3d"><?php $vtf_bottle( '', (int) $vtf_item, false ); ?><span class="pdp__thumb-tag">3D</span></div>
+							<?php } elseif ( 'photo' === $vtf_type ) { ?>
 								<div class="swiper-slide pdp__thumb pdp__thumb--photo"><?php vtf_image( $vtf_item, [ 'alt' => '' ], 'thumbnail' ); ?></div>
 							<?php } elseif ( 'pack' === $vtf_type ) { ?>
 								<div class="swiper-slide pdp__thumb"><?php $vtf_bottle( '', (int) $vtf_item, false ); ?></div>

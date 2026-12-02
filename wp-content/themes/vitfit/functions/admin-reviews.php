@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class VTF_Admin_Reviews {
 
 	public function __construct() {
-		add_filter( 'manage_vtf_review_posts_columns', [ $this, 'columns' ] );
+		add_filter( 'manage_vtf_review_posts_columns', [ $this, 'columns' ], 99 );
 		add_action( 'manage_vtf_review_posts_custom_column', [ $this, 'column' ], 10, 2 );
 		add_action( 'admin_menu', [ $this, 'pending_count' ], 99 );
 	}
@@ -23,7 +23,9 @@ class VTF_Admin_Reviews {
 	 */
 	public function columns( array $columns ): array {
 		$date = $columns['date'] ?? '';
-		unset( $columns['date'] );
+
+		// Reviews are written in one language — qTranslate's «Languages» column says nothing here.
+		unset( $columns['date'], $columns['language'] );
 
 		$columns['vtf_rating']  = __( 'Rating', 'vitfit' );
 		$columns['vtf_product'] = __( 'Product', 'vitfit' );

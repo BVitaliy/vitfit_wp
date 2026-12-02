@@ -38,6 +38,7 @@
 
     main.on("click", function (sw, e) {
       if (e.target.closest(".js-pdp-play")) return;
+      if (e.target.closest(".js-bottle3d")) return; // the 3D bottle turns on drag (app-bottle3d.js)
       if (slide && slide.classList.contains("is-playing") && e.target.closest("video")) return; // native controls
       if (video && !video.paused) video.pause();
       window.Fancybox.show(items, {

@@ -1261,3 +1261,6 @@ msgid_plural "reviews"
 msgstr[0] "відгук"
 msgstr[1] "відгуки"
 msgstr[2] "відгуків"
+
+msgid "3D bottle, drag to turn it"
+msgstr "3D-пляшка, потягніть, щоб повернути"
