@@ -249,7 +249,6 @@ class VTF_Theme {
 			$three = [
 				'three'                                       => 'build/three.module.min.js',
 				'three/addons/loaders/GLTFLoader.js'          => 'examples/jsm/loaders/GLTFLoader.js',
-				'three/addons/environments/RoomEnvironment.js' => 'examples/jsm/environments/RoomEnvironment.js',
 			];
 			$three_deps = [];
 			foreach ( $three as $id => $file ) {

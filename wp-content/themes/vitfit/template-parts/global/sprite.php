@@ -1,6 +1,6 @@
 <?php
 /**
- * SVG sprite: packs (#bottle, #can, #glass) and the icons (#i-*) — markup inc/_sprite.php as delivered.
+ * SVG sprite: the bottle (#bottle) and the icons (#i-*) — markup inc/_sprite.php as delivered.
  *
  * @package vitfit
  */
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <clipPath id="bottle-clip">
-      <path d="M68 52H132V76C132 100 190 110 190 150V436C190 455 177 468 158 468H42C23 468 10 455 10 436V150C10 110 68 100 68 76Z" />
+      <path d="M52.3 59.2H147.7L147.7 81.6C148.7 86.7 151.4 86.9 153.5 90.0C155.5 93.1 158.3 96.5 159.9 100.1C161.6 103.6 161.2 107.8 163.3 111.3C165.3 114.8 168.5 117.6 172.2 121.1C176.0 124.5 182.1 128.4 185.7 132.0C189.3 135.6 191.7 137.6 193.7 142.9C195.8 148.3 197.3 160.7 198.0 164.2V417.6C198.0 451.2 188.2 468.0 170.0 468.0H30.0C11.8 468.0 2.0 451.2 2.0 417.6V164.2C2.7 160.7 4.2 148.3 6.3 142.9C8.3 137.6 10.7 135.6 14.3 132.0C17.9 128.4 24.0 124.5 27.8 121.1C31.5 117.6 34.7 114.8 36.7 111.3C38.8 107.8 38.4 103.6 40.1 100.1C41.7 96.5 44.5 93.1 46.5 90.0C48.6 86.9 51.3 86.7 52.3 81.6Z" />
     </clipPath>
     <linearGradient id="bottle-shade" x1="0" x2="1" y1="0" y2="0">
       <stop offset="0" stop-color="#000" stop-opacity=".34" />
@@ -26,13 +26,6 @@ if ( ! defined( 'ABSPATH' ) ) {
       <stop offset=".5" stop-color="#000" stop-opacity="0" />
       <stop offset="1" stop-color="#000" stop-opacity=".28" />
     </linearGradient>
-    <linearGradient id="can-metal" x1="0" x2="1" y1="0" y2="0">
-      <stop offset="0" stop-color="#000" stop-opacity=".25" />
-      <stop offset=".22" stop-color="#fff" stop-opacity=".55" />
-      <stop offset=".4" stop-color="#fff" stop-opacity=".05" />
-      <stop offset=".8" stop-color="#000" stop-opacity=".1" />
-      <stop offset="1" stop-color="#000" stop-opacity=".35" />
-    </linearGradient>
     <linearGradient id="cap-shade" x1="0" x2="1" y1="0" y2="0">
       <stop offset="0" stop-color="#fff" stop-opacity=".05" />
       <stop offset=".3" stop-color="#fff" stop-opacity=".22" />
@@ -43,114 +36,49 @@ if ( ! defined( 'ABSPATH' ) ) {
 
   <symbol id="bottle" viewBox="0 0 200 470">
     <!-- glass -->
-    <path d="M68 52H132V76C132 100 190 110 190 150V436C190 455 177 468 158 468H42C23 468 10 455 10 436V150C10 110 68 100 68 76Z" style="fill:var(--b-glass,rgba(255,255,255,.35))" />
+    <path d="M52.3 59.2H147.7L147.7 81.6C148.7 86.7 151.4 86.9 153.5 90.0C155.5 93.1 158.3 96.5 159.9 100.1C161.6 103.6 161.2 107.8 163.3 111.3C165.3 114.8 168.5 117.6 172.2 121.1C176.0 124.5 182.1 128.4 185.7 132.0C189.3 135.6 191.7 137.6 193.7 142.9C195.8 148.3 197.3 160.7 198.0 164.2V417.6C198.0 451.2 188.2 468.0 170.0 468.0H30.0C11.8 468.0 2.0 451.2 2.0 417.6V164.2C2.7 160.7 4.2 148.3 6.3 142.9C8.3 137.6 10.7 135.6 14.3 132.0C17.9 128.4 24.0 124.5 27.8 121.1C31.5 117.6 34.7 114.8 36.7 111.3C38.8 107.8 38.4 103.6 40.1 100.1C41.7 96.5 44.5 93.1 46.5 90.0C48.6 86.9 51.3 86.7 52.3 81.6Z" style="fill:var(--b-glass,rgba(255,255,255,.35))" />
     <!-- liquid -->
     <g clip-path="url(#bottle-clip)">
-      <rect x="0" y="92" width="200" height="380" style="fill:var(--b-liquid,#c3173d)" />
-      <rect x="0" y="92" width="200" height="380" fill="url(#bottle-depth)" />
-      <ellipse cx="100" cy="92" rx="56" ry="5" fill="#fff" opacity=".35" />
-      <!-- label -->
-      <rect x="0" y="182" width="200" height="228" style="fill:var(--b-label,#ffd3de)" />
-      <rect x="22" y="196" width="108" height="66" rx="3" fill="#16110e" />
-      <text x="29" y="226" fill="#fff" font-family="Ermilov, Arial Black, sans-serif" font-size="23.5" letter-spacing="-.6">KOMBU</text>
-      <text x="29" y="253" fill="#fff" font-family="Ermilov, Arial Black, sans-serif" font-size="23.5" letter-spacing="-.6">CHA</text>
-      <text x="136" y="212" fill="#16110e" font-family="Ermilov, Arial Black, sans-serif" font-size="9">ЧАЙНИЙ</text>
-      <text x="136" y="223" fill="#16110e" font-family="Ermilov, Arial Black, sans-serif" font-size="9">ГРИБ</text>
-      <rect x="22" y="268" width="156" height="22" rx="2" fill="#fff" />
-      <text x="22" y="304" fill="#16110e" font-family="Arial, sans-serif" font-size="8" font-weight="700">live probiotic</text>
-      <!-- fruit -->
-      <path d="M54 326 C58 316 66 312 76 311" fill="none" stroke="#16110e" stroke-width="1.6" />
-      <circle cx="48" cy="344" r="14" style="fill:var(--b-fl,#f15f86)" stroke="#16110e" stroke-width="1.6" />
-      <circle cx="75" cy="338" r="12" style="fill:var(--b-fl,#f15f86)" stroke="#16110e" stroke-width="1.6" />
-      <circle cx="43" cy="339" r="4" fill="#fff" opacity=".6" />
-      <!-- leaf: flavour half + green half -->
-      <path d="M118 404 C100 372 104 318 168 296 C182 348 160 392 118 404Z" style="fill:var(--b-leaf,#63b648)" stroke="#16110e" stroke-width="1.8" />
-      <path d="M118 404 C100 372 104 318 168 296 C140 330 126 366 118 404Z" style="fill:var(--b-fl,#f15f86)" />
-      <path d="M118 404 C100 372 104 318 168 296 C182 348 160 392 118 404Z M118 404 C132 360 146 330 168 296" fill="none" stroke="#16110e" stroke-width="1.8" />
+      <rect x="0" y="125" width="200" height="345" style="fill:var(--b-liquid,#c3173d)" />
+      <rect x="0" y="125" width="200" height="345" fill="url(#bottle-depth)" />
+      <ellipse cx="100" cy="125" rx="78" ry="4" fill="#fff" opacity=".3" />
+      <!-- label: the layout of the client's printed one -->
+      <rect x="0" y="175" width="200" height="252" style="fill:var(--b-label,#ffd3de)" />
+      <rect x="10" y="175" width="180" height="83" fill="#1b252d" />
+      <text x="26" y="223" fill="#fff" font-family="Ermilov, Arial Black, sans-serif" font-size="34" textLength="145" lengthAdjust="spacingAndGlyphs">KOMBU</text>
+      <text x="26" y="252" fill="#fff" font-family="Ermilov, Arial Black, sans-serif" font-size="34" textLength="78" lengthAdjust="spacingAndGlyphs">CHA</text>
+      <path d="M113 230V253" stroke="#fff" stroke-width="1.2" />
+      <text x="120" y="240" fill="#fff" font-family="Arial, sans-serif" font-size="11">ЧАЙНИЙ</text>
+      <text x="120" y="252" fill="#fff" font-family="Arial, sans-serif" font-size="11">ГРИБ</text>
+      <rect x="64" y="258" width="126" height="22" fill="#fff" />
+      <text x="11" y="268" fill="#16110e" font-family="Arial, sans-serif" font-size="9.5" font-weight="700">live</text>
+      <text x="11" y="278" fill="#16110e" font-family="Arial, sans-serif" font-size="9.5" font-weight="700">probiotic</text>
+      <!-- fruit, leaves, construction lines -->
+      <path d="M34 300C36 290 44 286 54 287" fill="none" stroke="#16110e" stroke-width="1.4" />
+      <circle cx="32" cy="315" r="16" style="fill:var(--b-fl,#f15f86)" stroke="#16110e" stroke-width="1.4" />
+      <circle cx="62" cy="322" r="13" style="fill:var(--b-fl,#f15f86)" stroke="#16110e" stroke-width="1.4" />
+      <path d="M116 403C82 372 80 322 114 288C115 330 116 370 116 403Z" style="fill:var(--b-leaf,#63b648)" />
+      <path d="M116 403C98 350 130 295 189 272C193 330 160 385 116 403Z" style="fill:var(--b-fl,#f15f86)" />
+      <path d="M116 403C82 372 80 322 114 288C150 322 150 372 116 403ZM116 403C98 350 130 295 189 272C193 330 160 385 116 403ZM10 346H190V403M10 403H200M114 288V346" fill="none" stroke="#16110e" stroke-width="1.2" />
       <!-- logo -->
-      <rect x="22" y="356" width="44" height="44" rx="3" fill="#16110e" />
-      <text x="44" y="374" fill="#fff" font-family="Ermilov, Arial Black, sans-serif" font-size="12" text-anchor="middle">VIT-</text>
-      <text x="44" y="390" fill="#fff" font-family="Ermilov, Arial Black, sans-serif" font-size="12" text-anchor="middle">FIT</text>
-      <text x="176" y="402" fill="#16110e" font-family="Arial, sans-serif" font-size="8" text-anchor="end">0,5 л</text>
-      <!-- cylinder shading over everything -->
+      <rect x="10" y="346" width="48" height="57" fill="#1b252d" />
+      <text x="34" y="372" fill="#fff" font-family="Ermilov, Arial Black, sans-serif" font-size="13" text-anchor="middle">VIT-</text>
+      <text x="34" y="389" fill="#fff" font-family="Ermilov, Arial Black, sans-serif" font-size="13" text-anchor="middle">-FIT</text>
+      <text x="186" y="398" fill="#16110e" font-family="Arial, sans-serif" font-size="9" font-weight="700" text-anchor="end">0,5 л</text>
+      <!-- cylinder shading + the two softbox bands -->
       <rect x="0" y="0" width="200" height="470" fill="url(#bottle-shade)" />
-      <rect x="24" y="120" width="9" height="300" rx="4.5" fill="#fff" opacity=".32" />
-      <rect x="168" y="150" width="4" height="240" rx="2" fill="#fff" opacity=".18" />
+      <rect x="40" y="133" width="34" height="42" rx="10" fill="#fff" opacity=".42" />
+      <rect x="132" y="133" width="30" height="42" rx="10" fill="#fff" opacity=".34" />
+      <rect x="40" y="175" width="34" height="285" fill="#fff" opacity=".07" />
+      <rect x="132" y="175" width="30" height="285" fill="#fff" opacity=".06" />
     </g>
-    <!-- cap -->
-    <rect x="60" y="44" width="80" height="10" rx="3" fill="#16110e" />
-    <rect x="63" y="2" width="74" height="46" rx="7" fill="#16110e" />
-    <g stroke="#fff" stroke-opacity=".09" stroke-width="2">
-      <path d="M72 8V44M80 8V44M88 8V44M96 8V44M104 8V44M112 8V44M120 8V44M128 8V44" />
-    </g>
-    <rect x="63" y="2" width="74" height="46" rx="7" fill="url(#cap-shade)" />
-  </symbol>
-
-
-  <?php // 0.33 l can — same label system and name strip height as the bottle ?>
-  <symbol id="can" viewBox="0 0 200 470">
-    <defs>
-      <clipPath id="can-clip"><path d="M22 40C22 30 34 24 46 24H154C166 24 178 30 178 40V432C178 444 166 452 154 452H46C34 452 22 444 22 432Z" /></clipPath>
-    </defs>
-    <!-- lid + neck (aluminium) -->
-    <path d="M40 10H160C168 10 172 16 172 22V30H28V22C28 16 32 10 40 10Z" fill="#c9cdd2" />
-    <path d="M40 10H160C168 10 172 16 172 22V30H28V22C28 16 32 10 40 10Z" fill="url(#can-metal)" />
-    <g clip-path="url(#can-clip)">
-      <rect x="0" y="0" width="200" height="470" style="fill:var(--b-label,#ffd3de)" />
-      <rect x="34" y="196" width="108" height="66" rx="3" fill="#16110e" />
-      <text x="41" y="226" fill="#fff" font-family="Ermilov, Arial Black, sans-serif" font-size="23.5" letter-spacing="-.6">KOMBU</text>
-      <text x="41" y="253" fill="#fff" font-family="Ermilov, Arial Black, sans-serif" font-size="23.5" letter-spacing="-.6">CHA</text>
-      <rect x="34" y="268" width="132" height="22" rx="2" fill="#fff" />
-      <text x="34" y="304" fill="#16110e" font-family="Arial, sans-serif" font-size="8" font-weight="700">live probiotic</text>
-      <circle cx="58" cy="344" r="14" style="fill:var(--b-fl,#f15f86)" stroke="#16110e" stroke-width="1.6" />
-      <circle cx="84" cy="338" r="12" style="fill:var(--b-fl,#f15f86)" stroke="#16110e" stroke-width="1.6" />
-      <path d="M64 326 C68 316 76 312 86 311" fill="none" stroke="#16110e" stroke-width="1.6" />
-      <path d="M118 410 C100 378 104 322 168 300 C182 352 160 398 118 410Z" style="fill:var(--b-leaf,#63b648)" />
-      <path d="M118 410 C100 378 104 322 168 300 C140 334 126 372 118 410Z" style="fill:var(--b-fl,#f15f86)" />
-      <path d="M118 410 C100 378 104 322 168 300 C182 352 160 398 118 410Z M118 410 C132 366 146 334 168 300" fill="none" stroke="#16110e" stroke-width="1.8" />
-      <rect x="34" y="362" width="44" height="44" rx="3" fill="#16110e" />
-      <text x="56" y="380" fill="#fff" font-family="Ermilov, Arial Black, sans-serif" font-size="12" text-anchor="middle">VIT-</text>
-      <text x="56" y="396" fill="#fff" font-family="Ermilov, Arial Black, sans-serif" font-size="12" text-anchor="middle">FIT</text>
-      <text x="166" y="438" fill="#16110e" font-family="Arial, sans-serif" font-size="8" text-anchor="end">0,33 л</text>
-      <rect x="0" y="0" width="200" height="470" fill="url(#bottle-shade)" />
-      <rect x="36" y="60" width="9" height="360" rx="4.5" fill="#fff" opacity=".35" />
-    </g>
-    <!-- bottom rim -->
-    <path d="M30 446H170C170 456 160 464 148 464H52C40 464 30 456 30 446Z" fill="#b8bcc2" />
-    <path d="M30 446H170C170 456 160 464 148 464H52C40 464 30 456 30 446Z" fill="url(#can-metal)" />
-  </symbol>
-
-  <?php // 0.33 l glass bottle — slim body, long neck, metal crown cap ?>
-  <symbol id="glass" viewBox="0 0 200 470">
-    <defs>
-      <clipPath id="glass-clip"><path d="M84 46H116V120C116 168 152 182 152 230V444C152 458 142 466 130 466H70C58 466 48 458 48 444V230C48 182 84 168 84 120Z" /></clipPath>
-    </defs>
-    <path d="M84 46H116V120C116 168 152 182 152 230V444C152 458 142 466 130 466H70C58 466 48 458 48 444V230C48 182 84 168 84 120Z" style="fill:var(--b-glass,rgba(255,255,255,.35))" />
-    <g clip-path="url(#glass-clip)">
-      <rect x="0" y="96" width="200" height="380" style="fill:var(--b-liquid,#c3173d)" />
-      <rect x="0" y="96" width="200" height="380" fill="url(#bottle-depth)" />
-      <rect x="0" y="190" width="200" height="226" style="fill:var(--b-label,#ffd3de)" />
-      <rect x="56" y="196" width="88" height="66" rx="3" fill="#16110e" />
-      <text x="61" y="226" fill="#fff" font-family="Ermilov, Arial Black, sans-serif" font-size="19" letter-spacing="-.6">KOMBU</text>
-      <text x="61" y="253" fill="#fff" font-family="Ermilov, Arial Black, sans-serif" font-size="19" letter-spacing="-.6">CHA</text>
-      <rect x="56" y="268" width="88" height="22" rx="2" fill="#fff" />
-      <text x="56" y="304" fill="#16110e" font-family="Arial, sans-serif" font-size="7" font-weight="700">live probiotic</text>
-      <circle cx="72" cy="340" r="11" style="fill:var(--b-fl,#f15f86)" stroke="#16110e" stroke-width="1.4" />
-      <circle cx="92" cy="335" r="9" style="fill:var(--b-fl,#f15f86)" stroke="#16110e" stroke-width="1.4" />
-      <path d="M112 404 C102 380 104 344 142 328 C150 362 138 394 112 404Z" style="fill:var(--b-leaf,#63b648)" />
-      <path d="M112 404 C102 380 104 344 142 328 C126 352 118 378 112 404Z" style="fill:var(--b-fl,#f15f86)" />
-      <path d="M112 404 C102 380 104 344 142 328 C150 362 138 394 112 404Z M112 404 C120 372 128 352 142 328" fill="none" stroke="#16110e" stroke-width="1.6" />
-      <rect x="56" y="364" width="34" height="34" rx="3" fill="#16110e" />
-      <text x="73" y="379" fill="#fff" font-family="Ermilov, Arial Black, sans-serif" font-size="9.5" text-anchor="middle">VIT-</text>
-      <text x="73" y="392" fill="#fff" font-family="Ermilov, Arial Black, sans-serif" font-size="9.5" text-anchor="middle">FIT</text>
-      <rect x="0" y="0" width="200" height="470" fill="url(#bottle-shade)" />
-      <rect x="58" y="230" width="7" height="200" rx="3.5" fill="#fff" opacity=".3" />
-      <rect x="88" y="60" width="5" height="100" rx="2.5" fill="#fff" opacity=".3" />
-    </g>
-    <!-- crown cap -->
-    <path d="M80 22H120L122 46H78Z" fill="#c9a24a" />
-    <path d="M80 22H120L122 46H78Z" fill="url(#can-metal)" />
-    <g stroke="#16110e" stroke-opacity=".25" stroke-width="1.2"><path d="M84 24V45M90 24V45M96 24V45M102 24V45M108 24V45M114 24V45" /></g>
+    <path d="M52.3 59.2H147.7L147.7 81.6C148.7 86.7 151.4 86.9 153.5 90.0C155.5 93.1 158.3 96.5 159.9 100.1C161.6 103.6 161.2 107.8 163.3 111.3C165.3 114.8 168.5 117.6 172.2 121.1C176.0 124.5 182.1 128.4 185.7 132.0C189.3 135.6 191.7 137.6 193.7 142.9C195.8 148.3 197.3 160.7 198.0 164.2V417.6C198.0 451.2 188.2 468.0 170.0 468.0H30.0C11.8 468.0 2.0 451.2 2.0 417.6V164.2C2.7 160.7 4.2 148.3 6.3 142.9C8.3 137.6 10.7 135.6 14.3 132.0C17.9 128.4 24.0 124.5 27.8 121.1C31.5 117.6 34.7 114.8 36.7 111.3C38.8 107.8 38.4 103.6 40.1 100.1C41.7 96.5 44.5 93.1 46.5 90.0C48.6 86.9 51.3 86.7 52.3 81.6Z" fill="none" stroke="#16110e" stroke-opacity=".16" stroke-width="1.2" />
+    <!-- support ring + cap -->
+    <rect x="46" y="64" width="108" height="4" rx="2" fill="#fff" fill-opacity=".6" stroke="#16110e" stroke-opacity=".2" stroke-width=".8" />
+    <rect x="47" y="53" width="106" height="10" rx="2" fill="#1c1b1b" />
+    <path d="M46 52L47 26C47 22 50 20.5 56 20.5H144C150 20.5 153 22 153 26L154 52Z" fill="#262526" />
+    <path d="M52 25.5V48M57 25.5V48M62 25.5V48M67 25.5V48M72 25.5V48M77 25.5V48M82 25.5V48M87 25.5V48M92 25.5V48M97 25.5V48M102 25.5V48M107 25.5V48M112 25.5V48M117 25.5V48M122 25.5V48M127 25.5V48M132 25.5V48M137 25.5V48M142 25.5V48M147 25.5V48" stroke="#000" stroke-opacity=".45" stroke-width="1.6" />
+    <path d="M46 52L47 26C47 22 50 20.5 56 20.5H144C150 20.5 153 22 153 26L154 52Z" fill="url(#cap-shade)" />
   </symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
   <symbol id="i-chevron" viewBox="0 0 12 8"><path d="m1 1.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>

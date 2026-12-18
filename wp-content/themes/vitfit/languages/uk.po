@@ -162,9 +162,6 @@ msgstr "Колір кнопки"
 msgid "Button label"
 msgstr "Текст кнопки"
 
-msgid "Can"
-msgstr "Банка"
-
 msgid "Card colour"
 msgstr "Колір картки"
 
@@ -259,8 +256,8 @@ msgstr "Порожньо — усі за «Порядком»."
 msgid "Empty — all flavours by their «Order»."
 msgstr "Порожньо — усі смаки за «Порядком»."
 
-msgid "Empty — from the flavour's products, e.g. «ПЕТ 0,5 · Банка 0,33»."
-msgstr "Порожньо — з товарів смаку, напр. «ПЕТ 0,5 · Банка 0,33»."
+msgid "Empty — from the flavour's products, e.g. «ПЕТ 0,5 · Новинка»."
+msgstr "Порожньо — з товарів смаку, напр. «ПЕТ 0,5 · Новинка»."
 
 msgid "Empty — no popup."
 msgstr "Порожньо — попапа немає."
@@ -342,12 +339,6 @@ msgstr "Повне відео (у попапі)"
 
 msgid "Fullscreen video"
 msgstr "Відео на весь екран"
-
-msgid "Glass"
-msgstr "Скло"
-
-msgid "Glass bottle"
-msgstr "Скляна пляшка"
 
 msgid "Great"
 msgstr "Чудово"
@@ -1264,3 +1255,9 @@ msgstr[2] "відгуків"
 
 msgid "3D bottle, drag to turn it"
 msgstr "3D-пляшка, потягніть, щоб повернути"
+
+msgid "3D label"
+msgstr "3D-етикетка"
+
+msgid "The printed PET label (the die cut, ~2400 px wide, the KOMBU CHA front in the middle) — wraps the 3D bottle on product pages. Empty = drawn from the colours."
+msgstr "Етикетка ПЕТ з макета друку (по висічці, ~2400 px завширшки, фронт KOMBU CHA посередині) — обгортає 3D-пляшку на сторінках товарів. Порожньо = намальована з кольорів."

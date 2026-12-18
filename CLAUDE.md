@@ -64,25 +64,26 @@ logs/             — custom logs (vtf_log()), gitignored
   (`label.field > span.field__label + [text* name class:field__input placeholder "…"]`); theme tags
   print the parts CF7 would wrap differently: `[vtf_select* name "Placeholder" "Option"…]`,
   `[vtf_topics name "A" "B"…]`, `[vtf_consent* agree]` (privacy page link), `[vtf_submit "Label"]`.
-- Bottles: the SVG placeholder (`#bottle` / `#can` / `#glass` in the flavour colours) until a packshot
+- Bottles: the SVG placeholder (`#bottle` in the flavour colours) until a packshot
   is uploaded (product or flavour «Packshot») → `<img>` in the same `.bottle` box (`.bottle--img`).
-- Product gallery: a pack with a 3D model (`VTF_PACKS[…]['model']`: PET bottle, 0.33 l can) opens with
-  a WebGL bottle you can turn every way (`js/app-bottle3d.js`, three.js as ES modules via WP Script
-  Modules + dynamic import, `js/vendors/three/` by `gulp updateThree`; colours / label from the flavour,
-  label drawn on a canvas). Models: Blender files + build/export scripts in the markup project's `3d/`
-  → `img/3d/*.glb`. The 2D bottle stays inside as the fallback / zoom image.
 - Hero slides are bottle slides as in the markup (no background video option yet — not styled in the
   markup).
 - Titles: `*word*` in a title field = the colour marker `<span class="mark fl--{title_mark}">`
   (hero: `*line*` = accent line; b2b: `*text*` = `.b2b__brand`).
 
 ## Data model
-- `vtf_product` (Products, `/product/{slug}/`): one item = flavour + pack. Fields: flavour (taxonomy,
-  saves terms), pack pet|can|glass, volume, pack size, badge hit|new, rank, short description,
+- `vtf_product` (Products, `/product/{slug}/`): one item = a flavour in the PET 0.5 l bottle
+  (the only pack the client sells: no cans / glass; a new one = `VTF_PACKS`). Fields: flavour (taxonomy,
+  saves terms), pack, volume, pack size, badge hit|new, rank, short description,
   packshot, card hover (photo / video + poster). «Order» = list order.
 - `vtf_flavor` (taxonomy, no front pages): colours = preset slug of `scss/style/_flavors.scss` or own
   colours (printed as the same CSS vars inline — `vtf_flavor_attrs()`), order, bottle shape,
   packshot, formats text (empty = from its products), «Learn more» product.
+- 3D bottle (markup component `.bottle3d`, `js/app-bottle3d.js`): packs with `VTF_PACKS[…]['model']`
+  (PET) open the product gallery with it — `vtf_bottle3d()`, the product packshot inside as the
+  poster; PET label = flavour «3D label» (the client's printed label, media library), else drawn. three.js via WP Script Modules (import map, dynamic import) only on those product pages.
+  Packshots = posters rendered from the models (markup `3d/posters.cjs`). The PET model and the drawn
+  `#bottle` follow the client's bottle photo (markup `3d/build_pet.py`, `3d/svg_bottle.py`).
 - `vtf_product_cat` (`/catalog/{slug}/`), `vtf_shop` + `vtf_shop_type`, `vtf_faq` (title = question).
 - Posts: card colour + phone image (side box).
 

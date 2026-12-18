@@ -24,23 +24,14 @@ const VTF_FLAVOR_PRESETS = [ 'original', 'apple-pear', 'sweet-cherry', 'berry', 
 
 /**
  * Packs: SVG symbol in the sprite + bottle modifier + 3D model (theme path,
- * '' = no model yet: the 2D bottle everywhere).
+ * '' = no model yet: the 2D bottle everywhere). The client sells PET 0.5 l
+ * only; a new pack = a row here, its label below and the ACF «pack» choices.
  */
 const VTF_PACKS = [
-	'pet'   => [
+	'pet' => [
 		'symbol'   => 'bottle',
 		'modifier' => '',
 		'model'    => 'img/3d/bottle-pet.glb', // 3D bottle (js/app-bottle3d.js); sources: the Blender files in the markup project's 3d/
-	],
-	'can'   => [
-		'symbol'   => 'can',
-		'modifier' => 'bottle--can',
-		'model'    => 'img/3d/can.glb', // slim 0.33 l aluminium can
-	],
-	'glass' => [
-		'symbol'   => 'glass',
-		'modifier' => 'bottle--glass',
-		'model'    => '',
 	],
 ];
 
@@ -51,9 +42,7 @@ const VTF_PACKS = [
  */
 function vtf_pack_label( string $pack ): string {
 	$labels = [
-		'pet'   => __( 'PET', 'vitfit' ),
-		'can'   => __( 'Can', 'vitfit' ),
-		'glass' => __( 'Glass', 'vitfit' ),
+		'pet' => __( 'PET', 'vitfit' ),
 	];
 
 	return $labels[ $pack ] ?? '';
@@ -161,7 +150,7 @@ function vtf_flavor_class( $slug ): string {
  *
  * @param array $args {
  *     @type WP_Term|int|null $flavor   Flavour term.
- *     @type string           $pack     pet | can | glass.
+ *     @type string           $pack     pet.
  *     @type string           $name     Name on the label (SVG only; '' = none).
  *     @type mixed            $image    Packshot (ACF image / ID).
  *     @type string           $class    Extra classes, e.g. 'product__bottle'.
@@ -205,8 +194,9 @@ function vtf_pack_model( string $pack ): string {
 
 /**
  * The 3D bottle you can turn every way (js/app-bottle3d.js): the
- * pack's model in the flavour's colours, the label drawn by the script with
- * the name. The 2D bottle inside (packshot / SVG) is the fallback — it stays
+ * pack's model in the flavour's colours, the label = the flavour's «3D label»
+ * (the client's printed PET label) or drawn by the script with the name.
+ * The 2D bottle inside (packshot / SVG) is the fallback — it stays
  * until the model is ready and wherever WebGL is unavailable. A pack without
  * a model prints the 2D bottle only.
  *
@@ -222,8 +212,13 @@ function vtf_bottle3d( array $args ): void {
 	}
 
 	$name = (string) ( $args['name'] ?? '' );
+
+	// the client's printed label (flavour → «3D label»): made for the PET bottle
+	$flavor = $args['flavor'] ?? null;
+	$flavor = is_numeric( $flavor ) ? get_term( (int) $flavor, 'vtf_flavor' ) : $flavor;
+	$label  = 'pet' === $pack && $flavor instanceof WP_Term && function_exists( 'get_field' ) ? vtf_image_url( get_field( 'label_3d', $flavor ) ) : '';
 	?>
-	<div<?php echo vtf_flavor_attrs( trim( 'bottle3d swiper-no-swiping js-bottle3d ' . ( $args['class'] ?? '' ) ), $args['flavor'] ?? null ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?> data-pack="<?php echo esc_attr( $pack ); ?>" data-model="<?php echo esc_url( vtf_asset( $model ) ); ?>" data-name="<?php echo esc_attr( $name ); ?>" role="img" aria-label="<?php echo esc_attr( trim( $name . ' — ' . __( '3D bottle, drag to turn it', 'vitfit' ), ' —' ) ); ?>">
+	<div<?php echo vtf_flavor_attrs( trim( 'bottle3d swiper-no-swiping js-bottle3d ' . ( $args['class'] ?? '' ) ), $args['flavor'] ?? null ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?> data-pack="<?php echo esc_attr( $pack ); ?>" data-model="<?php echo esc_url( vtf_asset( $model ) ); ?>"<?php echo '' !== $label ? ' data-label="' . esc_url( $label ) . '"' : ''; ?> data-name="<?php echo esc_attr( $name ); ?>" role="img" aria-label="<?php echo esc_attr( trim( $name . ' — ' . __( '3D bottle, drag to turn it', 'vitfit' ), ' —' ) ); ?>">
 		<?php vtf_bottle( array_merge( $args, [ 'class' => 'bottle3d__fallback' ] ) ); ?>
 		<span class="bottle3d__hint" aria-hidden="true"><?php vtf_sprite( 'i-reset' ); ?>360°</span>
 	</div>
@@ -277,7 +272,7 @@ function vtf_product_format( array $product ): string {
 }
 
 /**
- * Formats a flavour comes in: "ПЕТ 0,5 · Банка 0,33" — from its published
+ * Formats a flavour comes in: "ПЕТ 0,5" — from its published
  * products, unless the flavour sets its own text.
  *
  * @param WP_Term $term Flavour term.

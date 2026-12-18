@@ -119,7 +119,6 @@ export const updateThree = () => {
         "node_modules/three/examples/jsm/loaders/GLTFLoader.js",
         "node_modules/three/examples/jsm/utils/BufferGeometryUtils.js",
         "node_modules/three/examples/jsm/utils/SkeletonUtils.js",
-        "node_modules/three/examples/jsm/environments/RoomEnvironment.js",
       ],
       { base: "node_modules/three" }
     )

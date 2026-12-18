@@ -39,7 +39,7 @@ if ( count( $vtf_steps ) < 4 ) {
 				<div class="story__float">
 				<svg class="story__bottle js-story-bottle" viewBox="-80 -110 360 690" aria-hidden="true">
 					<defs>
-						<clipPath id="st-clip"><path d="M68 52H132V76C132 100 190 110 190 150V436C190 455 177 468 158 468H42C23 468 10 455 10 436V150C10 110 68 100 68 76Z" /></clipPath>
+						<clipPath id="st-clip"><path d="M52.3 59.2H147.7L147.7 81.6C148.7 86.7 151.4 86.9 153.5 90.0C155.5 93.1 158.3 96.5 159.9 100.1C161.6 103.6 161.2 107.8 163.3 111.3C165.3 114.8 168.5 117.6 172.2 121.1C176.0 124.5 182.1 128.4 185.7 132.0C189.3 135.6 191.7 137.6 193.7 142.9C195.8 148.3 197.3 160.7 198.0 164.2V417.6C198.0 451.2 188.2 468.0 170.0 468.0H30.0C11.8 468.0 2.0 451.2 2.0 417.6V164.2C2.7 160.7 4.2 148.3 6.3 142.9C8.3 137.6 10.7 135.6 14.3 132.0C17.9 128.4 24.0 124.5 27.8 121.1C31.5 117.6 34.7 114.8 36.7 111.3C38.8 107.8 38.4 103.6 40.1 100.1C41.7 96.5 44.5 93.1 46.5 90.0C48.6 86.9 51.3 86.7 52.3 81.6Z" /></clipPath>
 						<!-- clear PET: light from the left, darker rim on the right -->
 						<linearGradient id="st-glass" x1="0" x2="1">
 							<stop offset="0" stop-color="#fff" stop-opacity=".55" />
@@ -137,7 +137,7 @@ if ( count( $vtf_steps ) < 4 ) {
 					</g>
 
 					<!-- the clear bottle -->
-					<path d="M68 52H132V76C132 100 190 110 190 150V436C190 455 177 468 158 468H42C23 468 10 455 10 436V150C10 110 68 100 68 76Z" fill="url(#st-glass)" />
+					<path d="M52.3 59.2H147.7L147.7 81.6C148.7 86.7 151.4 86.9 153.5 90.0C155.5 93.1 158.3 96.5 159.9 100.1C161.6 103.6 161.2 107.8 163.3 111.3C165.3 114.8 168.5 117.6 172.2 121.1C176.0 124.5 182.1 128.4 185.7 132.0C189.3 135.6 191.7 137.6 193.7 142.9C195.8 148.3 197.3 160.7 198.0 164.2V417.6C198.0 451.2 188.2 468.0 170.0 468.0H30.0C11.8 468.0 2.0 451.2 2.0 417.6V164.2C2.7 160.7 4.2 148.3 6.3 142.9C8.3 137.6 10.7 135.6 14.3 132.0C17.9 128.4 24.0 124.5 27.8 121.1C31.5 117.6 34.7 114.8 36.7 111.3C38.8 107.8 38.4 103.6 40.1 100.1C41.7 96.5 44.5 93.1 46.5 90.0C48.6 86.9 51.3 86.7 52.3 81.6Z" fill="url(#st-glass)" />
 
 					<g clip-path="url(#st-clip)">
 						<!-- liquid: the group slides up (y 470 = empty, 112 = full) -->
@@ -206,47 +206,25 @@ if ( count( $vtf_steps ) < 4 ) {
 
 						<!-- label wraps on (step 4) -->
 						<g class="js-st-label" opacity="0">
-							<rect x="0" y="182" width="200" height="228" fill="#ffd3de" />
-							<rect x="22" y="196" width="108" height="66" rx="3" fill="#16110e" />
-							<text x="29" y="226" fill="#fff" font-family="Ermilov, Arial Black, sans-serif" font-size="23.5" letter-spacing="-.6">KOMBU</text>
-							<text x="29" y="253" fill="#fff" font-family="Ermilov, Arial Black, sans-serif" font-size="23.5" letter-spacing="-.6">CHA</text>
-							<text x="136" y="212" fill="#16110e" font-family="Ermilov, Arial Black, sans-serif" font-size="9">ЧАЙНИЙ</text>
-							<text x="136" y="223" fill="#16110e" font-family="Ermilov, Arial Black, sans-serif" font-size="9">ГРИБ</text>
-							<rect x="22" y="268" width="156" height="22" rx="2" fill="#fff" />
-							<text x="30" y="284" fill="#16110e" font-family="Ermilov, Arial Black, sans-serif" font-size="13">SWEET CHERRY</text>
-							<text x="22" y="304" fill="#16110e" font-family="Arial, sans-serif" font-size="8" font-weight="700">live probiotic</text>
-							<path d="M54 326 C58 316 66 312 76 311" fill="none" stroke="#16110e" stroke-width="1.6" />
-							<circle cx="48" cy="344" r="14" fill="#f15f86" stroke="#16110e" stroke-width="1.6" />
-							<circle cx="75" cy="338" r="12" fill="#f15f86" stroke="#16110e" stroke-width="1.6" />
-							<path d="M118 404 C100 372 104 318 168 296 C182 348 160 392 118 404Z" fill="#63b648" />
-							<path d="M118 404 C100 372 104 318 168 296 C140 330 126 366 118 404Z" fill="#f15f86" />
-							<path d="M118 404 C100 372 104 318 168 296 C182 348 160 392 118 404Z M118 404 C132 360 146 330 168 296" fill="none" stroke="#16110e" stroke-width="1.8" />
-							<rect x="22" y="356" width="44" height="44" rx="3" fill="#16110e" />
-							<text x="44" y="374" fill="#fff" font-family="Ermilov, Arial Black, sans-serif" font-size="12" text-anchor="middle">VIT-</text>
-							<text x="44" y="390" fill="#fff" font-family="Ermilov, Arial Black, sans-serif" font-size="12" text-anchor="middle">FIT</text>
-							<!-- label edges catch a little shadow -->
-							<rect x="0" y="182" width="200" height="3" fill="#000" opacity=".12" />
-							<rect x="0" y="407" width="200" height="3" fill="#000" opacity=".12" />
-						</g>
+<image href="<?php echo esc_url( vtf_asset( 'img/3d/label-front-sweet-cherry.webp' ) ); ?>" x="2" y="175" width="196" height="252" preserveAspectRatio="none" />
+<rect x="0" y="175" width="200" height="2" fill="#000" opacity=".12" />
+<rect x="0" y="425" width="200" height="2" fill="#000" opacity=".12" />
+</g>
 
 						<!-- PET ribs on the shoulder and near the base -->
 						<g fill="none" stroke-linecap="round">
-							<path d="M30 128Q100 140 170 128" stroke="#fff" stroke-opacity=".35" stroke-width="2" />
-							<path d="M30 131Q100 143 170 131" stroke="#000" stroke-opacity=".07" stroke-width="1.5" />
-							<path d="M18 146Q100 158 182 146" stroke="#fff" stroke-opacity=".3" stroke-width="2" />
-							<path d="M18 149Q100 161 182 149" stroke="#000" stroke-opacity=".06" stroke-width="1.5" />
 							<path d="M12 424Q100 434 188 424" stroke="#fff" stroke-opacity=".28" stroke-width="2" />
 							<path d="M12 427Q100 437 188 427" stroke="#000" stroke-opacity=".07" stroke-width="1.5" />
 						</g>
 						<!-- cylinder shading -->
 						<rect x="0" y="0" width="200" height="470" fill="url(#st-body-shade)" />
 						<!-- glass thickness: a light inner contour -->
-						<path d="M73 56H127V77C127 104 184 114 184 152V434C184 451 173 462 157 462H43C27 462 16 451 16 434V152C16 114 73 104 73 77Z" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" />
+						<path d="M54.8 59.2H145.2L145.2 81.6C146.2 86.7 148.9 86.9 151.0 90.0C153.0 93.1 155.8 96.5 157.4 100.1C159.0 103.6 158.7 107.8 160.8 111.3C162.8 114.8 166.0 117.6 169.7 121.1C173.5 124.5 179.6 128.4 183.2 132.0C186.7 135.6 189.1 137.6 191.2 142.9C193.2 148.3 194.8 160.7 195.5 164.2V417.6C195.5 451.2 185.7 465.5 170.0 465.5H30.0C14.3 465.5 4.5 451.2 4.5 417.6V164.2C5.2 160.7 6.8 148.3 8.8 142.9C10.9 137.6 13.3 135.6 16.8 132.0C20.4 128.4 26.5 124.5 30.3 121.1C34.0 117.6 37.2 114.8 39.2 111.3C41.3 107.8 41.0 103.6 42.6 100.1C44.2 96.5 47.0 93.1 49.0 90.0C51.1 86.9 53.8 86.7 54.8 81.6Z" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" />
 						<!-- soft reflections (blurred, like light on curved PET) -->
 						<g filter="url(#st-blur2)">
 							<rect x="22" y="150" width="12" height="270" rx="6" fill="url(#st-streak)" />
 							<rect x="164" y="160" width="6" height="250" rx="3" fill="url(#st-streak)" opacity=".55" />
-							<path d="M40 118C58 104 76 98 92 96" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="5" stroke-linecap="round" />
+							<path d="M52 108C55 98 60 94 70 92" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="5" stroke-linecap="round" />
 						</g>
 						<rect x="27" y="170" width="3" height="200" rx="1.5" fill="#fff" opacity=".85" />
 						<rect x="42" y="160" width="4" height="240" rx="2" fill="url(#st-streak)" opacity=".35" />
@@ -278,21 +256,20 @@ if ( count( $vtf_steps ) < 4 ) {
 						</g>
 					</g>
 					<!-- glass rim: the outline catches light on the left, shade on the right -->
-					<path d="M68 52H132V76C132 100 190 110 190 150V436C190 455 177 468 158 468H42C23 468 10 455 10 436V150C10 110 68 100 68 76Z" fill="none" stroke="url(#st-rim)" stroke-width="1.6" />
-					<path d="M72 54V76C72 92 60 100 44 112" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round" />
+					<path d="M52.3 59.2H147.7L147.7 81.6C148.7 86.7 151.4 86.9 153.5 90.0C155.5 93.1 158.3 96.5 159.9 100.1C161.6 103.6 161.2 107.8 163.3 111.3C165.3 114.8 168.5 117.6 172.2 121.1C176.0 124.5 182.1 128.4 185.7 132.0C189.3 135.6 191.7 137.6 193.7 142.9C195.8 148.3 197.3 160.7 198.0 164.2V417.6C198.0 451.2 188.2 468.0 170.0 468.0H30.0C11.8 468.0 2.0 451.2 2.0 417.6V164.2C2.7 160.7 4.2 148.3 6.3 142.9C8.3 137.6 10.7 135.6 14.3 132.0C17.9 128.4 24.0 124.5 27.8 121.1C31.5 117.6 34.7 114.8 36.7 111.3C38.8 107.8 38.4 103.6 40.1 100.1C41.7 96.5 44.5 93.1 46.5 90.0C48.6 86.9 51.3 86.7 52.3 81.6Z" fill="none" stroke="url(#st-rim)" stroke-width="1.6" />
+					<path d="M56 62V80C50 90 44 94 42 104" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round" />
 
 					<!-- neck lip (the open bottle before the cap) -->
-					<rect x="62" y="48" width="76" height="8" rx="3" fill="#fff" fill-opacity=".55" stroke="#16110e" stroke-opacity=".18" />
+					<rect x="46" y="62" width="108" height="5" rx="2.5" fill="#fff" fill-opacity=".55" stroke="#16110e" stroke-opacity=".18" />
 
 					<!-- cap screws on (step 4) -->
 					<g class="js-st-cap" opacity="0">
-						<rect x="61" y="46" width="78" height="8" rx="2" fill="#26201c" />
-						<g stroke="#000" stroke-opacity=".5" stroke-width="1"><path d="M70 46V54M80 46V54M90 46V54M100 46V54M110 46V54M120 46V54M130 46V54" /></g>
-						<rect x="63" y="2" width="74" height="46" rx="7" fill="url(#st-cap)" />
-						<g stroke="#fff" stroke-opacity=".08" stroke-width="1.6"><path d="M70 7V44M76 7V44M82 7V44M88 7V44M94 7V44M100 7V44M106 7V44M112 7V44M118 7V44M124 7V44M130 7V44" /></g>
-						<rect x="66" y="3" width="68" height="4" rx="2" fill="#fff" opacity=".14" />
-						<rect x="72" y="8" width="7" height="36" rx="3.5" fill="#fff" opacity=".1" filter="url(#st-blur2)" />
-					</g>
+<rect x="47" y="52" width="106" height="10" rx="2" fill="#1c1b1b" />
+<path d="M46 51L47 25C47 21 50 19.5 56 19.5H144C150 19.5 153 21 153 25L154 51Z" fill="url(#st-cap)" />
+<path d="M52 25.5V48M56 25.5V48M60 25.5V48M64 25.5V48M68 25.5V48M72 25.5V48M76 25.5V48M80 25.5V48M84 25.5V48M88 25.5V48M92 25.5V48M96 25.5V48M100 25.5V48M104 25.5V48M108 25.5V48M112 25.5V48M116 25.5V48M120 25.5V48M124 25.5V48M128 25.5V48M132 25.5V48M136 25.5V48M140 25.5V48M144 25.5V48M148 25.5V48" stroke="#000" stroke-opacity=".4" stroke-width="1.4" />
+<rect x="54" y="20.5" width="92" height="3" rx="1.5" fill="#fff" opacity=".14" />
+<rect x="64" y="26" width="12" height="22" rx="5" fill="#fff" opacity=".12" filter="url(#st-blur2)" />
+</g>
 				</svg>
 				</div>
 

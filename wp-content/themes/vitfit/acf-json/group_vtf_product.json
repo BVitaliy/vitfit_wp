@@ -47,9 +47,7 @@
             },
             "required": 1,
             "choices": {
-                "pet": "PET bottle",
-                "can": "Can",
-                "glass": "Glass bottle"
+                "pet": "PET bottle"
             },
             "default_value": "pet",
             "return_format": "value",
@@ -513,5 +511,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1794707796
+    "modified": 1797605057
 }

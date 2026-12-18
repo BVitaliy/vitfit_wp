@@ -55,9 +55,7 @@
                 "id": ""
             },
             "choices": {
-                "pet": "PET bottle",
-                "can": "Can",
-                "glass": "Glass bottle"
+                "pet": "PET bottle"
             },
             "default_value": "pet",
             "return_format": "value",
@@ -192,6 +190,22 @@
             "mime_types": ""
         },
         {
+            "key": "field_a132487053608919",
+            "label": "3D label",
+            "name": "label_3d",
+            "type": "image",
+            "wrapper": {
+                "width": "34",
+                "class": "",
+                "id": ""
+            },
+            "instructions": "The printed PET label (the die cut, ~2400 px wide, the KOMBU CHA front in the middle) — wraps the 3D bottle on product pages. Empty = drawn from the colours.",
+            "return_format": "array",
+            "preview_size": "medium",
+            "library": "all",
+            "mime_types": "jpg, jpeg, png, webp"
+        },
+        {
             "key": "field_4fb4c7f9fa38c113",
             "label": "Formats (text)",
             "name": "formats",
@@ -201,7 +215,7 @@
                 "class": "",
                 "id": ""
             },
-            "instructions": "Empty — from the flavour's products, e.g. «ПЕТ 0,5 · Банка 0,33»."
+            "instructions": "Empty — from the flavour's products, e.g. «ПЕТ 0,5 · Новинка»."
         },
         {
             "key": "field_56ec6554c29e6497",
@@ -285,5 +299,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1794707796
+    "modified": 1797605057
 }

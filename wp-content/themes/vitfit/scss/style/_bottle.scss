@@ -15,27 +15,16 @@
     filter: drop-shadow(0 0.06em 0.1em rgba(22, 17, 14, 0.12));
   }
 
-  // the white strip of the label: position per pack (bottle / can / glass)
-  --name-l: 13%;
-  --name-w: 76%;
-  --name-fs: 6.4cqi;
-
-  &--can {
-    --name-l: 19%;
-    --name-w: 64%;
-    --name-fs: 6cqi;
-  }
-
-  &--glass {
-    --name-l: 29.5%;
-    --name-w: 42%;
-    --name-fs: 4.6cqi;
-  }
+  // the white strip of the label: position on the drawn bottle
+  --name-t: 54.9%;
+  --name-l: 33%;
+  --name-w: 61%;
+  --name-fs: 5.2cqi;
 
   &__name {
     position: absolute;
     left: var(--name-l);
-    top: 57%;
+    top: var(--name-t);
     width: var(--name-w);
     height: 4.68%;
     display: flex;

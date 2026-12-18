@@ -265,6 +265,26 @@
   }
 }
 
+// 3D bottles in the gallery's slide frame
+.el-3d {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, #{rem(420)}));
+  gap: rem(20);
+  margin-bottom: rem(40);
+
+  @include maxMedia(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  &__item {
+    aspect-ratio: 1 / 1.02;
+    border-radius: var(--rd-lg);
+    overflow: hidden;
+    background: #fff;
+  }
+}
+
 .el-bottle {
   display: flex;
   flex-direction: column;

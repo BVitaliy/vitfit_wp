@@ -45,7 +45,7 @@
     [".js-st-label", ".js-st-cap", ".js-st-bubbles", ".js-st-drops"].forEach(function (s) {
       q(s).setAttribute("opacity", "1");
     });
-    q(".js-st-liquid").setAttribute("transform", "translate(0 112)");
+    q(".js-st-liquid").setAttribute("transform", "translate(0 125)");
     q(".js-st-liq1").setAttribute("stop-color", "#c4203f");
     q(".js-st-liq2").setAttribute("stop-color", "#4a0613");
     q(".js-st-leaves").setAttribute("opacity", "0");
@@ -96,7 +96,7 @@
     .to(liquid, { y: 270, duration: 1 }, 1)
     // 2 — fermentation
     .to(story, { "--story-bg": "#e9f7b0", duration: 1 }, 2)
-    .to(liquid, { y: 112, duration: 1, ease: "power1.inOut" }, 2)
+    .to(liquid, { y: 125, duration: 1, ease: "power1.inOut" }, 2)
     .to(liq1, { attr: { "stop-color": "#c4203f" }, duration: 1 }, 2)
     .to(liq2, { attr: { "stop-color": "#4a0613" }, duration: 1 }, 2)
     .to(bubbles, { opacity: 1, duration: 0.3 }, 2)

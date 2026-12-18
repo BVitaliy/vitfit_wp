@@ -1,8 +1,11 @@
-// 3D bottle in the product gallery (three.js; an ES module — functions/init.php loads it on
-// product pages whose pack has a model, VTF_PACKS in functions/products.php).
-// .js-bottle3d → the pack's model (data-model: GLB exported from the Blender files next to the
-// markup project) in the host's flavour colours (--b-liquid / --b-label / --b-fl / --b-leaf, as
-// the SVG bottle), the label / can print drawn on a canvas, data-name on the white strip.
+// 3D bottle in the product gallery (three.js; an ES module + import map — markup: inc/_bottom.php
+// with $bottle3d; WP: functions/init.php on product pages whose pack has a model).
+// .js-bottle3d → the bottle's model (data-model: GLB exported from the Blender
+// files in the markup project's 3d/) in the host's flavour colours (--b-liquid / --b-label /
+// --b-fl / --b-leaf, as the SVG bottle). The label: data-label = the client's printed label
+// (an image cut at the die line, the front panel in the middle, wrapped once round), else drawn
+// on a canvas with data-name on the white strip. The camera frames it
+// exactly in the box of the 2D bottle inside (the poster).
 // Drag turns it every way (with inertia); left alone it spins slowly and stands up straight.
 // three.js is imported only when the bottle nears the screen. No WebGL / a failed load → the
 // 2D bottle (packshot / SVG) inside the host simply stays.
@@ -42,8 +45,7 @@ function loadLibs() {
   return Promise.all([
     import("three"),
     import("three/addons/loaders/GLTFLoader.js"),
-    import("three/addons/environments/RoomEnvironment.js"),
-  ]).then(([THREE, gltf, room]) => ({ THREE, GLTFLoader: gltf.GLTFLoader, RoomEnvironment: room.RoomEnvironment }));
+  ]).then(([THREE, gltf]) => ({ THREE, GLTFLoader: gltf.GLTFLoader }));
 }
 
 async function fontsReady() {
@@ -125,7 +127,7 @@ function leaf(p, colors, width) {
 }
 
 // PET label: the sprite's SVG label, full circumference (565 = π·180) × 228; front at u = 0.5
-async function drawPetLabel(colors, name) {
+async function drawLabel(colors, name) {
   await fontsReady();
   const W = 565;
   const H = 228;
@@ -163,94 +165,6 @@ async function drawPetLabel(colors, name) {
   return p.cv;
 }
 
-// can print: the whole body (⌀58 mm → 182.2 × 123 mm, top = the neck); front at u = 0.5.
-// The can is printed in the flavour's own colour (its liquid colour), as the real cans.
-async function drawCanPrint(colors, name) {
-  await fontsReady();
-  const W = Math.PI * 58;
-  const H = 123;
-  const cx = W / 2;
-  const p = painter(W, H, 12);
-  const { g } = p;
-
-  g.fillStyle = colors.liquid;
-  g.fillRect(0, 0, W, H);
-
-  // KOMBU CHA block + «чайний гриб»
-  p.rect(cx - 25, 14, 34, 29, 1, INK);
-  p.text("KOMBU", cx - 22.5, 26.5, `700 11px ${ERM}`, "#fff", "left", 29);
-  p.text("CHA", cx - 22.5, 39, `700 11px ${ERM}`, "#fff");
-  p.text("ЧАЙНИЙ", cx + 11, 21, `700 3.6px ${ERM}`, INK);
-  p.text("ГРИБ", cx + 11, 25.5, `700 3.6px ${ERM}`, INK);
-
-  // live probiotic + the name strip
-  p.text("live", cx - 25, 48.5, "700 3.4px Arial, sans-serif", INK);
-  p.text("probiotic", cx - 25, 52.5, "700 3.4px Arial, sans-serif", INK);
-  p.rect(cx - 9, 45.5, 35, 8, 0.6, "#fff");
-  p.text(name.toUpperCase(), cx - 7.5, 51.2, `700 4.6px ${ERM}`, INK, "left", 32);
-
-  // the drawing: construction lines behind a big leaf, fruit and berries on the left
-  g.save();
-  g.globalAlpha = 0.85;
-  g.strokeStyle = INK;
-  g.lineWidth = 0.28;
-  g.strokeRect(cx - 12, 60, 30, 36);
-  g.beginPath();
-  g.moveTo(cx - 12, 96);
-  g.lineTo(cx + 18, 60);
-  g.moveTo(cx + 3, 56);
-  g.lineTo(cx + 3, 110);
-  g.moveTo(cx - 16, 78);
-  g.lineTo(cx + 26, 78);
-  g.stroke();
-  g.beginPath();
-  g.arc(cx + 3, 78, 15, 0, Math.PI * 2);
-  g.stroke();
-  g.restore();
-
-  g.save();
-  const s = 0.42;
-  g.translate(cx - 3 - 100 * s, 58 - 296 * s);
-  g.scale(s, s);
-  leaf(p, colors, 0.7 / s);
-  g.restore();
-
-  p.path(`M${cx - 18} ${69} C${cx - 17} ${65} ${cx - 14} ${63} ${cx - 11} ${63}`, null, INK, 0.45);
-  p.circle(cx - 19.5, 75, 6.2, colors.fl, INK, 0.45);
-  g.globalAlpha = 0.55;
-  p.circle(cx - 21.5, 73, 1.6, "#fff");
-  g.globalAlpha = 1;
-  [
-    [-11, 82, 2.4],
-    [-7.2, 84.5, 2.2],
-    [-10, 87.2, 2.3],
-    [-6, 89, 2.1],
-    [-9, 91.8, 2.2],
-    [-5.5, 93.6, 2],
-    [-8.4, 96.2, 1.9],
-  ].forEach(([dx, y, r]) => p.circle(cx + dx, y, r, colors.fl, INK, 0.35));
-
-  // logo + volume
-  p.rect(cx - 25, 97, 13.5, 13.5, 0.9, INK);
-  p.text("VIT-", cx - 18.25, 102.8, `700 3.7px ${ERM}`, "#fff", "center");
-  p.text("FIT", cx - 18.25, 107.6, `700 3.7px ${ERM}`, "#fff", "center");
-  p.text("0,33 л", cx + 25, 117, "2.8px Arial, sans-serif", INK, "right");
-
-  // sides
-  g.save();
-  g.translate(cx + 38, 26);
-  g.scale(0.32, 0.32);
-  backPanels(p, 0, null, 1);
-  g.restore();
-  g.save();
-  g.translate(cx - 70, 26);
-  g.scale(0.32, 0.32);
-  backPanels(p, null, 0, 1);
-  g.restore();
-
-  return p.cv;
-}
-
 // composition + barcode (right of the front) and «live» stamp (left of the front)
 function backPanels(p, right, left) {
   const { g } = p;
@@ -280,48 +194,87 @@ function backPanels(p, right, left) {
 // are faked — three.js transmission cannot see a liquid through a glass.
 const FACING = "float vtfFacing = abs( dot( normalize( normal ), normalize( vViewPosition ) ) );\n";
 
+// The drink: its own colour, unlit (bright core, deep sides), with the studio reflected on it.
 function liquidMaterial(THREE, color) {
   const m = new THREE.MeshPhysicalMaterial({
-    color,
+    color: 0x000000,
     emissive: color,
-    emissiveIntensity: 0.4,
-    roughness: 0.12,
-    clearcoat: 1,
-    clearcoatRoughness: 0.05,
-    envMapIntensity: 0.35,
+    roughness: 0.16,
+    ior: 1.45,
     transparent: true,
+    opacity: 0.97,
     depthWrite: false,
   });
   m.onBeforeCompile = (shader) => {
     shader.fragmentShader = shader.fragmentShader.replace(
       "#include <emissivemap_fragment>",
-      "#include <emissivemap_fragment>\n" +
-        FACING +
-        "diffuseColor.rgb *= mix( 0.3, 1.0, vtfFacing );\n" +
-        "totalEmissiveRadiance *= mix( 0.1, 1.3, pow( vtfFacing, 1.8 ) );\n"
+      "#include <emissivemap_fragment>\n" + FACING + "totalEmissiveRadiance *= mix( 0.22, 1.0, smoothstep( 0.0, 0.62, vtfFacing ) );\n"
     );
   };
   return m;
 }
 
-function glassMaterial(THREE) {
+// Clear PET: nothing but reflections (added over what is behind) and a thin grey rim.
+function glassMaterial(THREE, side, strength) {
   const m = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff,
-    roughness: 0.04,
-    clearcoat: 1,
-    clearcoatRoughness: 0.03,
+    color: 0x000000,
+    roughness: 0.06,
+    ior: 1.5,
+    side,
     transparent: true,
-    opacity: 0.08,
     depthWrite: false,
-    envMapIntensity: 1.6,
+    blending: THREE.CustomBlending,
+    blendSrc: THREE.OneFactor,
+    blendDst: THREE.OneMinusSrcAlphaFactor,
+  });
+  m.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\n" + FACING)
+      .replace(
+        "#include <opaque_fragment>",
+        "float vtfRim = pow( 1.0 - vtfFacing, 2.2 ) * 0.62 + 0.035;\n" +
+          `outgoingLight *= ${strength.toFixed(2)} * smoothstep( 0.05, 0.5, vtfFacing );\n` +
+          "diffuseColor.a = clamp( max( outgoingLight.r, max( outgoingLight.g, outgoingLight.b ) ) + vtfRim, 0.0, 1.0 );\n" +
+          "outgoingLight += vec3( 0.16 ) * vtfRim;\n" +
+          "#include <opaque_fragment>"
+      );
+  };
+  return m;
+}
+
+// A paper / film label: the print's exact colours, a little darker round the sides.
+function labelMaterial(THREE, texture) {
+  const m = new THREE.MeshPhysicalMaterial({
+    color: 0x000000,
+    emissive: 0xffffff,
+    emissiveMap: texture,
+    roughness: 0.34,
+    specularIntensity: 0.55,
   });
   m.onBeforeCompile = (shader) => {
     shader.fragmentShader = shader.fragmentShader.replace(
       "#include <emissivemap_fragment>",
-      "#include <emissivemap_fragment>\n" + FACING + "diffuseColor.a = mix( 0.42, diffuseColor.a, pow( vtfFacing, 0.35 ) );\n"
+      "#include <emissivemap_fragment>\n" + FACING + "totalEmissiveRadiance *= mix( 0.6, 1.0, smoothstep( 0.0, 0.6, vtfFacing ) );\n"
     );
   };
   return m;
+}
+
+// The studio of the client's photo: a dim room with a tall softbox on each side of the camera —
+// two soft vertical bands on the bottle.
+function studio(THREE) {
+  const scene = new THREE.Scene();
+  const panel = (w, h, x, y, z, light) => {
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(light, light, light), side: THREE.DoubleSide }));
+    mesh.position.set(x, y, z);
+    mesh.lookAt(0, 0, 0);
+    scene.add(mesh);
+  };
+  scene.background = new THREE.Color(0.2, 0.2, 0.2);
+  panel(3, 7, -4.1, 1.2, 3, 5);
+  panel(3, 7, 4.1, 1.2, 3, 4.2);
+  panel(5, 5, 0, 6, 0, 2.4);
+  return scene;
 }
 
 function shadowTexture(THREE) {
@@ -337,97 +290,33 @@ function shadowTexture(THREE) {
   return new THREE.CanvasTexture(cv);
 }
 
-// ── packs: which mesh gets which material ───────────────────────────
-const PACKS = {
-  pet: {
-    draw: drawPetLabel,
-    build(THREE, parts, add, texture, colors) {
-      const glass = glassMaterial(THREE);
-      const plastic = new THREE.MeshStandardMaterial({ color: INK, roughness: 0.3, envMapIntensity: 1.1 });
-      add("Liquid", liquidMaterial(THREE, new THREE.Color(colors.liquid)), 1);
-      add(
-        "Label",
-        new THREE.MeshStandardMaterial({
-          map: texture,
-          roughness: 0.38,
-          emissive: 0xffffff,
-          emissiveMap: texture,
-          emissiveIntensity: 0.22,
-          envMapIntensity: 0.7,
-        }),
-        2
-      );
-      add("Cap", plastic);
-      add("TamperRing", plastic);
-      add("NeckThread", glass, 9);
-      add("PET_Shell", glass, 10);
-    },
-  },
-  can: {
-    draw: drawCanPrint,
-    build(THREE, parts, add, texture, colors, group) {
-      const alu = new THREE.MeshPhysicalMaterial({ color: 0xe4e7eb, metalness: 1, roughness: 0.24, envMapIntensity: 1.25 });
-      const print = add(
-        "Can_Print",
-        new THREE.MeshPhysicalMaterial({
-          map: texture,
-          metalness: 0.28,
-          roughness: 0.3,
-          clearcoat: 0.8,
-          clearcoatRoughness: 0.12,
-          emissive: 0xffffff,
-          emissiveMap: texture,
-          emissiveIntensity: 0.12,
-          envMapIntensity: 1,
-        })
-      );
-      add("Can_Metal", alu);
-      add("Can_Tab", alu);
-      if (print) group.add(droplets(THREE, print.geometry, colors));
-    },
-  },
-};
-
-// condensation on the can: small clear drops scattered over the printed body
-function droplets(THREE, geometry, colors) {
-  geometry.computeBoundingBox();
-  const { min, max } = geometry.boundingBox;
-  const radius = max.x;
-  const COUNT = 150;
-  const drops = new THREE.InstancedMesh(
-    new THREE.SphereGeometry(1, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2),
-    new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(colors.liquid).lerp(new THREE.Color(0xffffff), 0.6),
-      roughness: 0.02,
-      clearcoat: 1,
-      transparent: true,
-      opacity: 0.55,
-      envMapIntensity: 2.2,
-    }),
-    COUNT
-  );
-  const o = new THREE.Object3D();
-  let seed = 7;
-  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-  for (let i = 0; i < COUNT; i++) {
-    const a = rnd() * Math.PI * 2;
-    const y = mix(min.y + 0.004, max.y - 0.012, rnd());
-    const s = mix(0.0004, 0.0013, Math.pow(rnd(), 2.2));
-    o.position.set(Math.cos(a) * radius, y, Math.sin(a) * radius);
-    o.lookAt(Math.cos(a) * radius * 2, y, Math.sin(a) * radius * 2);
-    o.rotateX(Math.PI / 2);
-    o.scale.set(s, s * 0.45, s * 1.25);
-    o.updateMatrix();
-    drops.setMatrixAt(i, o.matrix);
-  }
-  return drops;
+// ── which mesh gets which material ──────────────────────────────────
+function dress(THREE, add, texture, colors) {
+  const plastic = new THREE.MeshStandardMaterial({ color: 0x2b2b2c, roughness: 0.5 });
+  add("PET_Shell", glassMaterial(THREE, THREE.BackSide, 0.5), 0);
+  add("Liquid", liquidMaterial(THREE, new THREE.Color(colors.liquid)), 1);
+  add("Label", labelMaterial(THREE, texture), 2);
+  add("Cap", plastic);
+  add("TamperRing", plastic);
+  add("NeckThread", glassMaterial(THREE, THREE.FrontSide, 1), 9);
+  add("PET_Shell", glassMaterial(THREE, THREE.FrontSide, 0.8), 10);
 }
 
-const mix = (a, b, k) => a + (b - a) * k;
+// the printed label (data-label) or null — then the label is drawn
+async function loadImage(url) {
+  if (!url) return null;
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    return img;
+  } catch (e) {
+    return null;
+  }
+}
 
 // ── one bottle ──────────────────────────────────────────────────────
 async function mount(host) {
-  const pack = PACKS[host.dataset.pack] || PACKS.pet;
   const lib = await loadLibs();
   const { THREE } = lib;
   const css = getComputedStyle(host);
@@ -439,10 +328,8 @@ async function mount(host) {
     leaf: cssColor("--b-leaf", "#63b648"),
   };
 
-  const [gltf, canvas] = await Promise.all([
-    new lib.GLTFLoader().loadAsync(host.dataset.model),
-    pack.draw(colors, host.dataset.name || ""),
-  ]);
+  const [gltf, printed] = await Promise.all([new lib.GLTFLoader().loadAsync(host.dataset.model), loadImage(host.dataset.label)]);
+  const canvas = printed || (await drawLabel(colors, host.dataset.name || ""));
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -452,7 +339,7 @@ async function mount(host) {
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new lib.RoomEnvironment(), 0.04).texture;
+  scene.environment = pmrem.fromScene(studio(THREE), 0.04).texture;
   pmrem.dispose();
   const key = new THREE.DirectionalLight(0xffffff, 1.4);
   key.position.set(-0.4, 0.5, 0.6);
@@ -476,11 +363,12 @@ async function mount(host) {
     return mesh;
   };
 
-  const texture = new THREE.CanvasTexture(canvas);
+  const texture = printed ? new THREE.Texture(printed) : new THREE.CanvasTexture(canvas);
+  texture.needsUpdate = true;
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.flipY = false; // glTF UVs
   texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  pack.build(THREE, parts, add, texture, colors, bottle);
+  dress(THREE, add, texture, colors);
 
   const box = new THREE.Box3().setFromObject(gltf.scene);
   const size = box.getSize(new THREE.Vector3());
@@ -509,7 +397,7 @@ async function mount(host) {
   bottle.updateMatrix();
   const toUpright = new THREE.Matrix4().makeTranslation(0, size.y / 2, 0).multiply(bottle.matrix);
   bottle.traverse((o) => {
-    if (!o.isMesh || o.isInstancedMesh) return;
+    if (!o.isMesh) return;
     o.updateMatrix();
     const pos = o.geometry.attributes.position;
     const m = new THREE.Matrix4().multiplyMatrices(toUpright, o.matrix);
@@ -562,7 +450,7 @@ async function mount(host) {
   let dragging = false;
   let last = null;
   let idleAt = performance.now() + 2500; // the front first, then the slow spin
-  pivot.rotateY(-0.3);
+  pivot.rotateY(-0.1); // the posters are shot at this angle
 
   const turn = (dx, dy) => {
     pivot.quaternion.premultiply(q.setFromAxisAngle(Y, dx)).premultiply(q.setFromAxisAngle(X, dy));
